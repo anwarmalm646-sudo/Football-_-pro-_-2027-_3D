@@ -1,30 +1,45 @@
 
-extends Node
+extends CanvasLayer
 
-var music_player: AudioStreamPlayer
-var effects_player: AudioStreamPlayer
+signal start_match_pressed
+signal settings_pressed
+signal quit_pressed
 
 func _ready() -> void:
-    music_player = AudioStreamPlayer.new()
-    music_player.bus = "Music"
-    add_child(music_player)
+    create_menu()
 
-    effects_player = AudioStreamPlayer.new()
-    effects_player.bus = "Master"
-    add_child(effects_player)
+func create_menu() -> void:
+    var background := ColorRect.new()
+    background.color = Color(0.02, 0.12, 0.07, 0.95)
+    background.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+    add_child(background)
 
-func play_music(stream: AudioStream) -> void:
-    music_player.stream = stream
-    music_player.play()
+    var title := Label.new()
+    title.text = "FOOTBALL PRO 2027"
+    title.position = Vector2(0, 120)
+    title.size = Vector2(800, 80)
+    title.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+    title.add_theme_font_size_override("font_size", 42)
+    background.add_child(title)
 
-func play_effect(stream: AudioStream) -> void:
-    effects_player.stream = stream
-    effects_player.play()
+    add_menu_button(background, "PLAY", 260, _on_play_pressed)
+    add_menu_button(background, "SETTINGS", 350, _on_settings_pressed)
+    add_menu_button(background, "EXIT", 440, _on_exit_pressed)
 
-func stop_music() -> void:
-    music_player.stop()
+func add_menu_button(parent: Control, button_text: String, y: float, action: Callable) -> void:
+    var button := Button.new()
+    button.text = button_text
+    button.position = Vector2(300, y)
+    button.size = Vector2(200, 65)
+    button.add_theme_font_size_override("font_size", 24)
+    button.pressed.connect(action)
+    parent.add_child(button)
 
-func set_volume(value: float) -> void:
-    var volume := clampf(value, 0.0, 1.0)
-    music_player.volume_linear = volume
-    effects_player.volume_linear = volume
+func _on_play_pressed() -> void:
+    start_match_pressed.emit()
+
+func _on_settings_pressed() -> void:
+    settings_pressed.emit()
+
+func _on_exit_pressed() -> void:
+    quit_pressed.emit()
