@@ -22,9 +22,9 @@ func create_menu() -> void:
     title.add_theme_font_size_override("font_size", 42)
     background.add_child(title)
 
-    add_menu_button(background, "PLAY", 260, start_match_pressed.emit)
-    add_menu_button(background, "SETTINGS", 350, settings_pressed.emit)
-    add_menu_button(background, "EXIT", 440, quit_pressed.emit)
+    add_menu_button(background, "PLAY", 260, _on_play_pressed)
+    add_menu_button(background, "SETTINGS", 350, _on_settings_pressed)
+    add_menu_button(background, "EXIT", 440, _on_exit_pressed)
 
 func add_menu_button(parent: Control, button_text: String, y: float, action: Callable) -> void:
     var button := Button.new()
@@ -34,3 +34,12 @@ func add_menu_button(parent: Control, button_text: String, y: float, action: Cal
     button.add_theme_font_size_override("font_size", 24)
     button.pressed.connect(action)
     parent.add_child(button)
+
+func _on_play_pressed() -> void:
+    start_match_pressed.emit()
+
+func _on_settings_pressed() -> void:
+    settings_pressed.emit()
+
+func _on_exit_pressed() -> void:
+    quit_pressed.emit()
