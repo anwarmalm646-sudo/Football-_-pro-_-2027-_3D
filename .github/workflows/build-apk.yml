@@ -1,5 +1,4 @@
 
-
 name: Football Pro 2027 Android APK
 
 on:
@@ -11,25 +10,36 @@ on:
 jobs:
   build:
     runs-on: ubuntu-latest
+    container:
+      image: barichello/godot-ci:4.2.2
 
     steps:
       - name: Download project
         uses: actions/checkout@v4
 
-      - name: Setup Godot
-        uses: chickensoft-games/setup-godot@v1
-        with:
-          version: 4.2.2
-          use-dotnet: false
+      - name: Prepare Android debug signing
+        run: |
+          mkdir -p /root/.android
+          keytool -genkeypair -v \
+            -keystore /root/.android/debug.keystore \
+            -storepass android \
+            -alias androiddebugkey \
+            -keypass android \
+            -dname "CN=Android Debug,O=Android,C=US" \
+            -keyalg RSA -keysize 2048 -validity 10000
+
+      - name: Import project resources
+        run: godot --headless --editor --path . --quit
 
       - name: Build APK
         run: |
           mkdir -p build
-          godot --headless --editor --path . --quit
           godot --headless --path . --export-debug "Android" build/Football-Pro-2027.apk
+          test -s build/Football-Pro-2027.apk
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
           name: Football-Pro-2027-APK
           path: build/Football-Pro-2027.apk
+          if-no-files-found: error
