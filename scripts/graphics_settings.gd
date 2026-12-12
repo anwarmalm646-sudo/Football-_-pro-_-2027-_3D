@@ -7,22 +7,21 @@ enum Quality {
     HIGH
 }
 
-static func apply_quality(level: Quality) -> void:
+func apply_quality(level: Quality) -> void:
+    var viewport := get_viewport()
+
+    if viewport == null:
+        return
+
     match level:
         Quality.LOW:
             Engine.max_fps = 30
-            RenderingServer.viewport_set_msaa_3d(
-                get_viewport_id(), RenderingServer.VIEWPORT_MSAA_DISABLED
-            )
+            viewport.msaa_3d = Viewport.MSAA_DISABLED
 
         Quality.MEDIUM:
             Engine.max_fps = 45
+            viewport.msaa_3d = Viewport.MSAA_2X
 
         Quality.HIGH:
             Engine.max_fps = 60
-            RenderingServer.viewport_set_msaa_3d(
-                get_viewport_id(), RenderingServer.VIEWPORT_MSAA_2X
-            )
-
-static func get_viewport_id() -> int:
-    return RenderingServer.get_default_viewport()
+            viewport.msaa_3d = Viewport.MSAA_4X
