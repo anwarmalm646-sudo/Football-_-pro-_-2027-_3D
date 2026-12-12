@@ -3,7 +3,7 @@
 
 [ext_resource type="Script" path="res://scripts/ball.gd" id="1"]
 
-[sub_resource type="SphereMesh" id="SphereMesh_ball]
+[sub_resource type="SphereMesh" id="SphereMesh_ball"]
 radius = 0.38
 height = 0.76
 
