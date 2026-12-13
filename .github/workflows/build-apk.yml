@@ -43,12 +43,13 @@ jobs:
 
           "$SDKMANAGER" --sdk_root="$ANDROID_HOME" \
             "platform-tools" \
-            "platforms;android-33" \
-            "build-tools;33.0.2"
+            "platforms;android-34" \
+            "build-tools;34.0.0"
 
-          test -f "$ANDROID_HOME/platforms/android-33/android.jar"
-          test -x "$ANDROID_HOME/build-tools/33.0.2/aapt"
-          test -x "$ANDROID_HOME/build-tools/33.0.2/aapt2"
+          test -f "$ANDROID_HOME/platforms/android-34/android.jar"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/aapt"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/aapt2"
+          test -x "$ANDROID_HOME/build-tools/34.0.0/apksigner"
 
       - name: Install Godot Android export templates
         run: |
@@ -98,7 +99,7 @@ jobs:
       - name: Build APK
         run: |
           mkdir -p build
-          godot --headless --path . \
+          godot --headless --verbose --path . \
             --export-debug "Android" build/Football-Pro-2027.apk
           test -s build/Football-Pro-2027.apk
 
