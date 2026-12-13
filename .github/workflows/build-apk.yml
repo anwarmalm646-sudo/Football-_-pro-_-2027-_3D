@@ -17,21 +17,20 @@ jobs:
       - name: Download project
         uses: actions/checkout@v4
 
-      - name: Prepare Android debug signing
+      - name: Check Android build environment
         run: |
-          mkdir -p /root/.android
-          keytool -genkeypair -v \
-            -keystore /root/.android/debug.keystore \
-            -storepass android \
-            -alias androiddebugkey \
-            -keypass android \
-            -dname "CN=Android Debug,O=Android,C=US" \
-            -keyalg RSA -keysize 2048 -validity 10000
+          godot --version
+          test -f /root/debug.keystore
+          test -d /usr/lib/android-sdk
 
       - name: Import project resources
         run: godot --headless --editor --path . --quit
 
       - name: Build APK
+        env:
+          GODOT_ANDROID_KEYSTORE_DEBUG_PATH: /root/debug.keystore
+          GODOT_ANDROID_KEYSTORE_DEBUG_USER: androiddebugkey
+          GODOT_ANDROID_KEYSTORE_DEBUG_PASSWORD: android
         run: |
           mkdir -p build
           godot --headless --path . --export-debug "Android" build/Football-Pro-2027.apk
