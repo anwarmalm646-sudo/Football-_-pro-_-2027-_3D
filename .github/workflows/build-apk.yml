@@ -44,6 +44,10 @@ jobs:
             "platforms;android-33" \
             "build-tools;33.0.2"
 
+          test -f "$ANDROID_HOME/platforms/android-33/android.jar"
+          test -x "$ANDROID_HOME/build-tools/33.0.2/aapt"
+          test -x "$ANDROID_HOME/build-tools/33.0.2/aapt2"
+
       - name: Install Godot Android export templates
         run: |
           mkdir -p /tmp/godot-templates
