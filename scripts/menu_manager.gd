@@ -36,10 +36,10 @@ func add_menu_button(parent: Control, button_text: String, y: float, action: Cal
     parent.add_child(button)
 
 func _on_play_pressed() -> void:
-    start_match_pressed.emit()
+    emit_signal("start_match_pressed")
 
 func _on_settings_pressed() -> void:
-    settings_pressed.emit()
+    emit_signal("settings_pressed")
 
 func _on_exit_pressed() -> void:
-    quit_pressed.emit()
+    emit_signal("quit_pressed")
